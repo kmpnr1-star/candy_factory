@@ -50,7 +50,7 @@ print(f"total weight: {total_weight_kg} KG & {total_weight_gram} gram")
 if total_weight <= 5000:
     shipping_method = "bicycle"
 elif total_weight <= 20000 :
-    shipping_method = "mtorcycle"
+    shipping_method = "motorcycle"
 else : shipping_method = "van"  
 
 print(shipping_method)
@@ -66,10 +66,12 @@ single_candy_price = 4
 total_price = (big_pack * big_pack_price) + (mid_pack * mid_pack_price) + (small_pack * small_pack_price) + (single_candy * single_candy_price)
 full_price = total_price
 #discounts
-if big_pack > 3 :
+quantity_discuont=0
+club_discuont=0
+if big_pack >= 3 :
     total_price = total_price*0.9
     quantity_discuont = "y"
-if (club == "yes") and (total_price > 200) :
+if (club == "yes") and (total_price >= 200) :
      total_price = total_price-15
      club_discuont = "y"
 
@@ -93,7 +95,7 @@ if (shipping_method == "van") and (express_shipping == "yes"):
 #special notice
         
 if single_candy > 0 :
-    print("attention: single pralines could brake/melt!!!")
+    print("attention: single pralines could breake/melt!!!")
 
 
 #invoice summary
