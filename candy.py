@@ -22,8 +22,17 @@ small_pack = remain//4
 remain = remain%4
 single_candy = remain
 
-print(f"big packs: {big_pack} \n medium packs: {mid_pack} \n small packs: {small_pack} \n singles: {single_candy}")
+#test
+#print(f"big packs: {big_pack} \n medium packs: {mid_pack} \n small packs: {small_pack} \n singles: {single_candy}")
 
+if big_pack > 0:
+    print(f"big packs: {big_pack}")
+if mid_pack > 0:
+    print(f"medium packs: {mid_pack}")
+if small_pack > 0:
+    print(f"small packs: {small_pack}")
+if single_candy > 0:
+    print(f"single candy: {single_candy}")            
 #part 3 calculating of weight and delivery options
 #weights (gram):
 b_pack_weight = 800
@@ -34,8 +43,54 @@ single_weight = 18
 #1 weight
 total_weight_kg = (((big_pack*b_pack_weight)+(mid_pack*m_pack_weight)+(small_pack*s_pack_weight)+(single_candy*single_weight) )// 1000)
 total_weight_gram = (((big_pack*b_pack_weight)+(mid_pack*m_pack_weight)+(small_pack*s_pack_weight)+(single_candy*single_weight) )% 1000)
+total_weight = (((big_pack*b_pack_weight)+(mid_pack*m_pack_weight)+(small_pack*s_pack_weight)+(single_candy*single_weight) ))
 print(f"total weight: {total_weight_kg} KG & {total_weight_gram} gram")
 
 #2 shipping method
+if total_weight <= 5000:
+    shipping_method = "bicycle"
+elif total_weight <= 20000 :
+    shipping_method = "mtorcycle"
+else : shipping_method = "van"  
+
+print(shipping_method)
+
+#phase 4
+#pricing
+
+big_pack_price = 120
+mid_pack_price = 35
+small_pack_price = 14
+single_candy_price = 4
+
+total_price = (big_pack * big_pack_price) + (mid_pack * mid_pack_price) + (small_pack * small_pack_price) + (single_candy * single_candy_price)
+full_price = total_price
+#discounts
+if big_pack > 3 :
+    total_price = total_price*0.9
+if (club == "yes") and (total_price > 200) :
+     total_price = total_price-15
+
+#shipping price
+
+shipping_price = 25
+express_shipping_price = 50
+
+
+
+if total_price >= 300 :
+    shipping_price = 0
+if express_shipping == "yes":
+    shipping_price = express_shipping_price    
+if (shipping_method == "van") and (express_shipping == "yes"):
+    shipping_price = 90 
+    
+
+print(f"shipping price:{shipping_price}")
+
+#special notice
+        
+if single_candy > 0 :
+    print("attention: single pralines could brake/melt!!!")
 
 
