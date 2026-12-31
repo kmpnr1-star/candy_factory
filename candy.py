@@ -94,8 +94,8 @@ if (shipping_method == "van") and (express_shipping == "yes"):
 
 #special notice
         
-if single_candy > 0 :
-    print("attention: single pralines could breake/melt!!!")
+if (single_candy > 0 ) and (express_shipping == "yes"):
+    print("attention: single pralines could break/melt!!!")
 
 
 #invoice summary
