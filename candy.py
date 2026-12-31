@@ -68,8 +68,10 @@ full_price = total_price
 #discounts
 if big_pack > 3 :
     total_price = total_price*0.9
+    quantity_discuont = "y"
 if (club == "yes") and (total_price > 200) :
      total_price = total_price-15
+     club_discuont = "y"
 
 #shipping price
 
@@ -85,8 +87,8 @@ if express_shipping == "yes":
 if (shipping_method == "van") and (express_shipping == "yes"):
     shipping_price = 90 
     
-
-print(f"shipping price:{shipping_price}")
+#test
+#print(f"shipping price:{shipping_price}")
 
 #special notice
         
@@ -94,3 +96,14 @@ if single_candy > 0 :
     print("attention: single pralines could brake/melt!!!")
 
 
+#invoice summary
+
+print(f"full price: {full_price}")
+if quantity_discuont == "y":
+    print("quantity discount applied")
+if club_discuont == "y":
+    print("club discount applied")
+
+print(f"shipping fee: {shipping_price}")
+
+print(f"total amount: {total_price + shipping_price}")
